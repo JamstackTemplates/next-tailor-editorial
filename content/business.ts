@@ -1,35 +1,61 @@
-// Neutral starter content. Replace with the owner's real details or a template's fictitious brief.
+import { parseOpeningHours, type OpeningHours } from '../lib/hours.ts';
+
+/** Homepage hero headline. */
+export const headline: string = "Made to fit the day you've planned.";
+/** Public contact email address (always visible on Contact and in the footer). */
+export const publicEmail = "fittings@hemandhush.example";
+/** Public phone number; leave blank to hide all phone rows. */
+export const publicPhone: string = "(03) 5550 1846";
+/** Workroom street address; leave blank to hide the address and location note. */
+export const workroomAddress: string = "Shop 14, The Block Arcade, 282 Collins Street, Melbourne, VIC, 3000, AU";
+/** Compact weekly opening schedule; leave blank to hide hours and open-now chip. */
+export const openingSchedule: string = "Tu-We 10:00–18:00; Th 10:00–20:00 (late fittings); Fr 10:00–18:00; Sa 09:00–15:00";
+
+/**
+ * Shared business details for the atelier.
+ * The display name lives in `site.config.json` so renaming updates every surface once.
+ */
 export interface Business {
-  /** Public display name; also update site.config.json's name when renaming. */
-  name: string;
-  /** Short headline for the home page. */
-  tagline: string;
-  /** Plain-text introduction used by the page and fallback metadata. */
-  introduction: string;
-  /** Public contact address, never a private notification destination. */
+  /** Public contact email address (always visible on Contact and in the footer). */
   email: string;
-  /** Public number; blank hides it. */
+  /** Public phone number; leave blank to hide all phone rows. */
   phone: string;
-  /** Contact copy; the hosted form supports name, email and message only. */
+  /** Workroom street address; leave blank to hide the address and location note. */
+  address: string;
+  /** Weekly opening hours (same-day intervals only). Leave empty to hide hours and open-now chip. */
+  hours: OpeningHours[];
+  /** Note shown beneath the opening hours ledger. */
+  hoursNote: string;
+  /** ISO 4217 currency code for guide prices. */
+  currency: 'AUD';
+  /** Contact page copy; the hosted Jamstacks form supports name, email and message only. */
   enquiries: {
     /** Contact page heading. */
     title: string;
-    /** No booking, payment or delivery promises. */
+    /** Plain-text introduction; explains that an appointment is agreed only after reply. */
     introduction: string;
-    /** Suggestions for the message, not additional form inputs. */
+    /** Checklist of details to mention in the enquiry message. */
     usefulToInclude: string[];
   };
 }
 
 export const business: Business = {
-  name: 'Jamstacks starter',
-  tagline: 'A foundation for your next website.',
-  introduction: 'Replace this neutral content with the business story, services and details that matter to its visitors.',
-  email: 'hello@example.com',
-  phone: '',
+  email: publicEmail,
+  phone: publicPhone,
+  address: workroomAddress,
+  hours: parseOpeningHours(openingSchedule),
+  hoursNote: 'Drop-offs and collections are welcome during opening hours, and fittings are by appointment.',
+  currency: 'AUD',
   enquiries: {
-    title: 'Get in touch',
-    introduction: 'Send a question or enquiry. Arrangements are confirmed only when the business replies.',
-    usefulToInclude: ['What you would like to discuss', 'Any relevant dates or details'],
+    title: 'Enquire about a fitting',
+    introduction:
+      "Tell us about your garment and your date. We'll reply with suggested fitting times, and an appointment is only confirmed once we've replied with a time.",
+    usefulToInclude: [
+      'Your event date',
+      'The garment(s), and where they were bought',
+      'The alterations you think you need',
+      'The days and times that suit you for fittings',
+      'How many people in your party need alterations',
+    ],
   },
 };

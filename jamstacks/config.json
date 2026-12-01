@@ -1,0 +1,23 @@
+{
+  "name": "Hem & Hush Atelier",
+  "description": "Editorial bridal and formal alterations site with guide prices, a turnaround tape measure and a fitting-date planner.",
+  "tech": "next",
+  "type": "tailor",
+  "style": "editorial",
+  "internal": false,
+  "components": [
+    "support-form"
+  ],
+  "configFile": "site.config.json",
+  "setup": {
+    "path": "jamstacks/setup.json",
+    "sha256": "8a2c80eaf79d398124e36c3b3abf075f2a496d108c5b40e658570fa7652b8ed0"
+  },
+  "screenshots": {
+    "light": "jamstacks/home-light.jpg",
+    "dark": "jamstacks/home-dark.jpg",
+    "theme": {
+      "strategy": "media"
+    }
+  }
+}

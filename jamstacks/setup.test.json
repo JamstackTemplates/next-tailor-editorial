@@ -1,0 +1,28 @@
+{
+  "domain": "sable-thread-tailor.example",
+  "values": {
+    "name": "Sable & Thread Tailor",
+    "timeZone": "America/Chicago",
+    "description": "Bespoke bridal and evening tailoring in Chicago with clear guide pricing, reliable turnaround, and calm wedding fittings.",
+    "headline": "Quiet seams. Crafted for your day.",
+    "introduction": "Bridal gowns, eveningwear, and fine suiting altered by hand in our café-lined River North loft, with upfront pricing and calm fittings before your event.",
+    "email": "atelier@sablethread.example",
+    "phone": "+1 312 555 0148",
+    "address": {
+      "streetAddress": "Suite 410, 214 W Huron Street",
+      "addressLocality": "Chicago",
+      "addressRegion": "IL",
+      "postalCode": "60654",
+      "addressCountry": "US"
+    },
+    "hours": {
+      "monday": "09:30–17:30",
+      "tuesday": "09:30–17:30",
+      "wednesday": "09:30–19:00",
+      "thursday": "09:30–17:30",
+      "friday": "09:30–16:00",
+      "saturday": "",
+      "sunday": ""
+    }
+  }
+}

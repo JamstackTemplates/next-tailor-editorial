@@ -1,1 +1,10 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="12" fill="#2457a7"/><path d="M17 20h30v24H17zM24 14v36M40 14v36" fill="none" stroke="#fff" stroke-width="4"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <rect width="64" height="64" rx="12" fill="#F5F0E6" />
+  <rect x="3" y="3" width="58" height="58" rx="9" stroke="#D5C8B0" stroke-width="1.5" stroke-dasharray="4 3" />
+  <!-- Brass-headed dressmaker's pin -->
+  <line x1="42" y1="22" x2="14" y2="50" stroke="#1F1B1E" stroke-width="2.5" stroke-linecap="round" />
+  <path d="M14 50 L18.5 43.5 L20.5 45.5 Z" fill="#1F1B1E" />
+  <circle cx="44" cy="20" r="10.5" fill="#A9843A" stroke="#1F1B1E" stroke-width="2" />
+  <circle cx="41" cy="17" r="3" fill="#E6C04A" opacity="0.85" />
+  <path d="M22 25 C28 19, 34 32, 26 38 C20 42, 34 49, 46 43" stroke="#8A1F3D" stroke-width="2" stroke-linecap="round" fill="none" />
+</svg>

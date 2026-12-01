@@ -1,112 +1,684 @@
 @import 'tailwindcss';
 @custom-variant dark (&:where(.dark, .dark *));
 
+/* ==========================================================================
+   Palette tokens: "Cutting table by day" (light) & "Evening-wear workroom" (dark)
+   ========================================================================== */
 :root {
-  --bg: #f7f8fa;
-  --surface: #ffffff;
-  --text: #172033;
-  --muted: #526078;
-  --accent: #2457a7;
-  --accent-ink: #2457a7;
-  --on-accent: #ffffff;
-  --line: #c7cfdb;
-  --focus: #2457a7;
-  --map-filter: none;
+  --paper: #F5F0E6;
+  --tissue: #ECE3D1;
+  --ink: #1F1B1E;
+  --muted: #6A6158;
+  --primary: #8A1F3D;
+  --primary-hover: #6F1830;
+  --on-primary: #FFFFFF;
+  --chalk: #3D5A88;
+  --tape: #E6C04A;
+  --tape-ink: #1F1B1E;
+  --brass: #A9843A;
+  --line: #D5C8B0;
+  --focus: #3D5A88;
+  --dot-grid: rgba(106, 97, 88, 0.22);
+  --cross-grid: rgba(106, 97, 88, 0.14);
+  --sheet-shadow: rgba(31, 27, 30, 0.08);
+  --garment-bag: #1A171E;
+  --garment-bag-surface: #25212C;
+  --garment-bag-ink: #EEE7DA;
+  --garment-bag-muted: #B6ACA0;
+  --garment-bag-line: #3E3846;
+  --lace: #C9B996;
   color-scheme: light;
 }
+
 @media (prefers-color-scheme: dark) {
- :root:not(.light) {
-  --bg: #141923;
-  --surface: #1e2633;
-  --text: #f1f5fa;
-  --muted: #b5c2d5;
-  --accent: #2457a7;
-  --accent-ink: #a9cbff;
-  --on-accent: #ffffff;
-  --line: #61708a;
-  --focus: #a9cbff;
-  --map-filter: grayscale(.4) brightness(.8);
-  color-scheme: dark;
- }
+  :root:not(.light) {
+    --paper: #16141A;
+    --tissue: #221F27;
+    --ink: #EEE7DA;
+    --muted: #A89F93;
+    --primary: #A3294C;
+    --primary-hover: #B8355B;
+    --on-primary: #FFFFFF;
+    --chalk: #93ADD8;
+    --tape: #D2AC3A;
+    --tape-ink: #1F1B1E;
+    --brass: #C9A458;
+    --line: #3A3540;
+    --focus: #93ADD8;
+    --dot-grid: rgba(147, 173, 216, 0.16);
+    --cross-grid: rgba(238, 231, 218, 0.045);
+    --sheet-shadow: rgba(0, 0, 0, 0.42);
+    --garment-bag: #0F0D12;
+    --garment-bag-surface: #1A1720;
+    --garment-bag-ink: #EEE7DA;
+    --garment-bag-muted: #A89F93;
+    --garment-bag-line: #322D39;
+    --lace: #4A4352;
+    color-scheme: dark;
+  }
 }
+
 :root.dark {
-  --bg: #141923;
-  --surface: #1e2633;
-  --text: #f1f5fa;
-  --muted: #b5c2d5;
-  --accent: #2457a7;
-  --accent-ink: #a9cbff;
-  --on-accent: #ffffff;
-  --line: #61708a;
-  --focus: #a9cbff;
-  --map-filter: grayscale(.4) brightness(.8);
+  --paper: #16141A;
+  --tissue: #221F27;
+  --ink: #EEE7DA;
+  --muted: #A89F93;
+  --primary: #A3294C;
+  --primary-hover: #B8355B;
+  --on-primary: #FFFFFF;
+  --chalk: #93ADD8;
+  --tape: #D2AC3A;
+  --tape-ink: #1F1B1E;
+  --brass: #C9A458;
+  --line: #3A3540;
+  --focus: #93ADD8;
+  --dot-grid: rgba(147, 173, 216, 0.16);
+  --cross-grid: rgba(238, 231, 218, 0.045);
+  --sheet-shadow: rgba(0, 0, 0, 0.42);
+  --garment-bag: #0F0D12;
+  --garment-bag-surface: #1A1720;
+  --garment-bag-ink: #EEE7DA;
+  --garment-bag-muted: #A89F93;
+  --garment-bag-line: #322D39;
+  --lace: #4A4352;
   color-scheme: dark;
 }
 
 @theme {
   --color-*: initial;
-  --font-sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-  --radius-ui: .375rem;
+  --font-display: 'Castoro Titling', Georgia, 'Times New Roman', serif;
+  --font-serif: 'Castoro', Georgia, 'Times New Roman', serif;
+  --font-mono: 'Xanh Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace;
+  --radius-ui: 2px;
 }
+
 @theme inline {
-  --color-bg: var(--bg);
-  --color-surface: var(--surface);
-  --color-ink: var(--text);
+  --color-paper: var(--paper);
+  --color-tissue: var(--tissue);
+  --color-ink: var(--ink);
   --color-muted: var(--muted);
-  --color-accent: var(--accent);
-  --color-accent-ink: var(--accent-ink);
-  --color-on-accent: var(--on-accent);
+  --color-primary: var(--primary);
+  --color-primary-hover: var(--primary-hover);
+  --color-on-primary: var(--on-primary);
+  --color-chalk: var(--chalk);
+  --color-tape: var(--tape);
+  --color-tape-ink: var(--tape-ink);
+  --color-brass: var(--brass);
   --color-line: var(--line);
+  --color-bag: var(--garment-bag);
+  --color-bag-surface: var(--garment-bag-surface);
+  --color-bag-ink: var(--garment-bag-ink);
+  --color-bag-muted: var(--garment-bag-muted);
+  --color-bag-line: var(--garment-bag-line);
+  --color-lace: var(--lace);
 }
+
+/* Jamstacks hosted form & dark-mode toggle integration */
 :root {
-  --measure: 42rem;
-  --jamstacks-font-family: var(--font-sans);
-  --jamstacks-color-text: var(--text);
-  --jamstacks-color-background: var(--surface);
-  --jamstacks-color-primary: var(--accent);
+  --measure: 40rem;
+  --jamstacks-font-family: var(--font-serif);
+  --jamstacks-color-text: var(--ink);
+  --jamstacks-color-background: var(--paper);
+  --jamstacks-color-primary: var(--primary);
   --jamstacks-color-border: var(--line);
   --jamstacks-color-muted: var(--muted);
-  --jamstacks-color-link: var(--accent-ink);
+  --jamstacks-color-link: var(--chalk);
   --jamstacks-border-radius: var(--radius-ui);
   --jamstacks-control-height: 2.75rem;
   --jamstacks-spacing: 1rem;
   --jamstacks-form-max-width: 40rem;
-  --jamstacks-toggle-color: var(--text);
-  --jamstacks-toggle-dark-color: var(--text);
+  --jamstacks-toggle-color: var(--ink);
+  --jamstacks-toggle-dark-color: var(--ink);
   --jamstacks-toggle-border: var(--line);
-  --jamstacks-toggle-background: var(--surface);
-  --jamstacks-toggle-dark-background: var(--surface);
+  --jamstacks-toggle-background: var(--tissue);
+  --jamstacks-toggle-dark-background: var(--tissue);
   --jamstacks-toggle-focus-color: var(--focus);
 }
+
 @layer base {
-  html { background: var(--bg); color: var(--text); font-family: var(--font-sans); scroll-padding-top: 1.5rem; }
-  body { margin: 0; line-height: 1.6; }
-  main { min-height: 65vh; }
-  a { text-underline-offset: .2em; }
-  a:hover { text-decoration: underline; }
-  button { cursor: pointer; }
-  :focus-visible { outline: 3px solid var(--focus); outline-offset: 4px; }
-  [aria-current="page"] { text-decoration: underline; }
+  html {
+    background-color: var(--paper);
+    color: var(--ink);
+    font-family: var(--font-serif);
+    scroll-padding-top: 5.5rem;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    margin: 0;
+    line-height: 1.65;
+    overflow-x: clip;
+  }
+
+  main {
+    min-height: 65vh;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+    font-weight: 400;
+    letter-spacing: -0.01em;
+    line-height: 1.08;
+  }
+
+  a {
+    text-underline-offset: 0.22em;
+    text-decoration-thickness: 1px;
+  }
+
+  a:hover {
+    text-decoration: underline;
+  }
+
+  button {
+    cursor: pointer;
+  }
+
+  :focus-visible {
+    outline: 2.5px solid var(--focus);
+    outline-offset: 3px;
+  }
+
+  [aria-current='page'] {
+    text-decoration: underline;
+    text-decoration-color: var(--primary);
+    text-decoration-thickness: 2px;
+  }
 }
-@utility wrap { width: min(100% - 2rem, 72rem); margin-inline: auto; }
+
+@utility wrap {
+  width: min(100% - 2.25rem, 78rem);
+  margin-inline: auto;
+}
+
 @layer components {
-  .button { display: inline-flex; align-items: center; justify-content: center; min-height: 2.75rem; padding: .6rem 1.2rem; border: 1px solid var(--accent); border-radius: var(--radius-ui); background: var(--accent); color: var(--on-accent); font-weight: 600; text-decoration: none; }
-  .button:hover { text-decoration: underline; }
-  .button-quiet { background: var(--surface); color: var(--accent-ink); border-color: var(--line); }
-  .text-link { color: var(--accent-ink); text-decoration: underline; }
-  .eyebrow { font-size: .8rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
-  .skip-link { position: absolute; left: 1rem; top: -8rem; padding: .75rem; z-index: 200; background: var(--surface); }
-  .skip-link:focus { top: 1rem; }
+  /* Pattern paper background: 1-inch dot-and-cross grid in light, charcoal pinstripe + chalk dots in dark */
+  .pattern-paper {
+    background-color: var(--paper);
+    background-image:
+      radial-gradient(circle, var(--dot-grid) 1.15px, transparent 1.25px),
+      linear-gradient(to right, var(--cross-grid) 1px, transparent 1px),
+      linear-gradient(to bottom, var(--cross-grid) 1px, transparent 1px);
+    background-size: 36px 36px, 72px 72px, 72px 72px;
+    background-position: 0 0, 18px 18px, 18px 18px;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root:not(.light) .pattern-paper {
+      background-image:
+        repeating-linear-gradient(
+          90deg,
+          transparent 0,
+          transparent 23px,
+          var(--cross-grid) 23px,
+          var(--cross-grid) 24px
+        ),
+        radial-gradient(circle, var(--dot-grid) 1.1px, transparent 1.2px);
+      background-size: 24px 24px, 48px 48px;
+      background-position: 0 0, 12px 12px;
+    }
+  }
+
+  :root.dark .pattern-paper {
+    background-image:
+      repeating-linear-gradient(
+        90deg,
+        transparent 0,
+        transparent 23px,
+        var(--cross-grid) 23px,
+        var(--cross-grid) 24px
+      ),
+      radial-gradient(circle, var(--dot-grid) 1.1px, transparent 1.2px);
+    background-size: 24px 24px, 48px 48px;
+    background-position: 0 0, 12px 12px;
+  }
+
+  /* Always-dark charcoal garment-bag / evening suiting band */
+  .workroom-dark {
+    background-color: var(--garment-bag);
+    color: var(--garment-bag-ink);
+    background-image:
+      repeating-linear-gradient(
+        90deg,
+        transparent 0,
+        transparent 21px,
+        rgba(238, 231, 218, 0.04) 21px,
+        rgba(238, 231, 218, 0.04) 22px
+      );
+  }
+
+  /* Pattern tissue sheet with crisp paper edge and subtle corner shadow */
+  .tissue-sheet {
+    position: relative;
+    background-color: var(--tissue);
+    border: 1px solid var(--line);
+    box-shadow:
+      0 1px 0 var(--sheet-shadow),
+      0 14px 34px -22px var(--sheet-shadow);
+  }
+
+  /* Carbon-copy work docket card with perforated stub line */
+  .docket-card {
+    position: relative;
+    background-color: var(--tissue);
+    border: 1px solid var(--line);
+    box-shadow: 0 12px 28px -20px var(--sheet-shadow);
+  }
+
+  .docket-perforation {
+    border-top: 1.5px dashed var(--line);
+    position: relative;
+  }
+
+  /* Buttons */
+  .button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    min-height: 2.85rem;
+    padding: 0.65rem 1.45rem;
+    border: 1px solid var(--primary);
+    border-radius: var(--radius-ui);
+    background-color: var(--primary);
+    color: var(--on-primary);
+    font-family: var(--font-mono);
+    font-size: 0.875rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    text-decoration: none;
+    transition: background-color 160ms ease, border-color 160ms ease, transform 160ms ease;
+  }
+
+  .button:hover {
+    background-color: var(--primary-hover);
+    border-color: var(--primary-hover);
+    text-decoration: none;
+  }
+
+  .button-quiet {
+    background-color: transparent;
+    color: var(--ink);
+    border-color: var(--ink);
+  }
+
+  .button-quiet:hover {
+    background-color: var(--tissue);
+    border-color: var(--primary);
+    color: var(--primary);
+  }
+
+  .button-inverse {
+    background-color: var(--on-primary);
+    color: #1F1B1E;
+    border-color: var(--on-primary);
+  }
+
+  .button-inverse:hover {
+    background-color: var(--paper);
+    border-color: var(--paper);
+    color: #1F1B1E;
+  }
+
+  .text-link {
+    color: var(--chalk);
+    text-decoration: underline;
+    text-underline-offset: 0.22em;
+  }
+
+  .text-link:hover {
+    color: var(--primary);
+  }
+
+  /* Mono folio / kicker typography */
+  .folio {
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  .eyebrow {
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--chalk);
+  }
+
+  .skip-link {
+    position: absolute;
+    left: 1rem;
+    top: -8rem;
+    padding: 0.75rem 1rem;
+    z-index: 200;
+    background: var(--tissue);
+    color: var(--ink);
+    border: 1px solid var(--primary);
+    font-family: var(--font-mono);
+    font-size: 0.85rem;
+  }
+
+  .skip-link:focus {
+    top: 1rem;
+  }
+
+  /* Drop cap for editorial workroom column */
+  .editorial-dropcap::first-letter {
+    float: left;
+    font-family: var(--font-display);
+    font-size: 3.9rem;
+    line-height: 0.82;
+    padding-right: 0.65rem;
+    padding-top: 0.18rem;
+    color: var(--primary);
+  }
+
+  /* Header thin tape border */
+  .tape-hairline {
+    height: 7px;
+    background-color: var(--tape);
+    background-image:
+      repeating-linear-gradient(
+        90deg,
+        var(--tape-ink) 0,
+        var(--tape-ink) 1px,
+        transparent 1px,
+        transparent 12px
+      ),
+      repeating-linear-gradient(
+        90deg,
+        var(--tape-ink) 0,
+        var(--tape-ink) 1px,
+        transparent 1px,
+        transparent 48px
+      );
+    background-size: 12px 3px, 48px 6px;
+    background-repeat: repeat-x;
+    background-position: left bottom, left bottom;
+    border-top: 1px solid rgba(31, 27, 30, 0.25);
+    border-bottom: 1px solid rgba(31, 27, 30, 0.35);
+  }
+
+  /* ------------------------------------------------------------------------
+     Cut-cloth section edges. Applied to a section, they cut its bottom (or top)
+     edge like fabric: pinking shears, a lace scallop or torn pattern tissue.
+     Add .edge-overlap(-top) so the neighbouring section shows through the cut.
+     When two overlapping sections stack, give the upper one a higher z-[n]
+     utility so its cut edge paints above the section that follows.
+     ------------------------------------------------------------------------ */
+  .edge-pinked,
+  .edge-scallop,
+  .edge-torn {
+    --edge-depth: 14px;
+    --edge-tile: calc(var(--edge-depth) * 2);
+    --edge-shape: conic-gradient(from -45deg at 50% 100%, #000 90deg, #0000 0);
+    -webkit-mask:
+      linear-gradient(#000 0 0) top / 100% calc(100% - var(--edge-depth) + 1px) no-repeat,
+      var(--edge-shape) left bottom / var(--edge-tile) var(--edge-depth) repeat-x;
+    mask:
+      linear-gradient(#000 0 0) top / 100% calc(100% - var(--edge-depth) + 1px) no-repeat,
+      var(--edge-shape) left bottom / var(--edge-tile) var(--edge-depth) repeat-x;
+  }
+
+  .edge-pinked-lg {
+    --edge-depth: 18px;
+  }
+
+  .edge-pinked-sm {
+    --edge-depth: 9px;
+  }
+
+  .edge-scallop {
+    --edge-depth: 20px;
+    --edge-tile: 40px;
+    --edge-shape: radial-gradient(circle at 50% 0, #000 19.5px, #0000 20px);
+  }
+
+  .edge-torn {
+    --edge-depth: 16px;
+    --edge-tile: 240px;
+    --edge-shape: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 240 16' preserveAspectRatio='none'%3E%3Cpath d='M0 0H240V7L231 9 222 6 210 11 199 8 188 13 176 9 165 12 151 7 140 11 127 14 116 9 103 12 91 8 80 13 68 10 57 14 45 9 33 12 21 8 10 11 0 7Z'/%3E%3C/svg%3E");
+  }
+
+  .edge-pinked-top {
+    --edge-depth: 14px;
+    -webkit-mask:
+      linear-gradient(#000 0 0) bottom / 100% calc(100% - var(--edge-depth) + 1px) no-repeat,
+      conic-gradient(from 135deg at 50% 0, #000 90deg, #0000 0) left top / calc(var(--edge-depth) * 2) var(--edge-depth) repeat-x;
+    mask:
+      linear-gradient(#000 0 0) bottom / 100% calc(100% - var(--edge-depth) + 1px) no-repeat,
+      conic-gradient(from 135deg at 50% 0, #000 90deg, #0000 0) left top / calc(var(--edge-depth) * 2) var(--edge-depth) repeat-x;
+  }
+
+  .edge-overlap {
+    position: relative;
+    z-index: 2;
+    margin-bottom: calc(-1 * var(--edge-depth));
+  }
+
+  .edge-overlap-top {
+    position: relative;
+    z-index: 2;
+    margin-top: calc(-1 * var(--edge-depth));
+  }
+
+  /* Lace hem band: eyelets and a running stitch sitting inside a scalloped edge */
+  .lace-band {
+    position: absolute;
+    inset-inline: 0;
+    bottom: 0;
+    height: 46px;
+    pointer-events: none;
+    background-image:
+      radial-gradient(circle at 20px 36px, transparent 3.2px, var(--lace) 3.4px 4.6px, transparent 4.9px),
+      radial-gradient(circle at 0 25px, var(--lace) 1.6px, transparent 1.9px),
+      radial-gradient(circle at 20px 21px, var(--lace) 1.1px, transparent 1.4px),
+      linear-gradient(90deg, var(--lace) 0 6px, transparent 6px 10px);
+    background-size: 40px 46px, 40px 46px, 40px 46px, 10px 1.25px;
+    background-repeat: repeat-x;
+    background-position: 0 0, 0 0, 0 0, 0 13px;
+  }
+
+  /* Fabric selvedge strip: woven stripe with stenter pinholes along the edge */
+  .selvedge {
+    height: 14px;
+    background-color: var(--paper);
+    background-image:
+      radial-gradient(circle at 9px 7px, var(--line) 1.6px, transparent 2px),
+      repeating-linear-gradient(90deg, transparent 0 3px, var(--sheet-shadow) 3px 4px),
+      linear-gradient(to bottom, transparent 0 11px, var(--brass) 11px 12px, transparent 12px);
+    background-size: 18px 14px, auto, auto;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .selvedge-dark {
+    background-color: var(--garment-bag);
+    background-image:
+      radial-gradient(circle at 9px 7px, var(--garment-bag-line) 1.6px, transparent 2px),
+      repeating-linear-gradient(90deg, transparent 0 3px, rgba(238, 231, 218, 0.05) 3px 4px),
+      linear-gradient(to bottom, transparent 0 11px, var(--brass) 11px 12px, transparent 12px);
+    border-bottom-color: var(--garment-bag-line);
+  }
+
+  /* Saddle-stitch frame: a hand-sewn running stitch inset from the edge */
+  .stitch-frame {
+    position: relative;
+  }
+
+  .stitch-frame::after {
+    content: '';
+    position: absolute;
+    inset: var(--stitch-inset, 10px);
+    border: 1.5px dashed var(--stitch-color, var(--line));
+    pointer-events: none;
+  }
+
+  /* Ribbon band: horizontal saddle-stitch rows top & bottom, grosgrain texture */
+  .ribbon-band {
+    position: relative;
+    background-image: repeating-linear-gradient(
+      90deg,
+      transparent 0 2px,
+      rgba(255, 255, 255, 0.035) 2px 3px
+    );
+  }
+
+  .ribbon-band::before,
+  .ribbon-band::after {
+    content: '';
+    position: absolute;
+    inset-inline: 0;
+    height: 0;
+    border-top: 1.5px dashed rgba(255, 255, 255, 0.5);
+    pointer-events: none;
+  }
+
+  .ribbon-band::before {
+    top: 12px;
+  }
+
+  .ribbon-band::after {
+    bottom: 30px;
+  }
+
+  /* Pattern-sheet notches on the side edges of a tissue sheet */
+  .notched::before,
+  .notched::after {
+    content: '';
+    position: absolute;
+    top: 3.25rem;
+    width: 9px;
+    height: 14px;
+    background-color: var(--brass);
+    z-index: 3;
+    pointer-events: none;
+  }
+
+  .notched::before {
+    left: -1px;
+    clip-path: polygon(0 0, 100% 50%, 0 100%);
+  }
+
+  .notched::after {
+    right: -1px;
+    clip-path: polygon(100% 0, 0 50%, 100% 100%);
+  }
+
+  /* Woven garment label */
+  .woven-label {
+    background-color: #F7F2E8;
+    color: #1F1B1E;
+    border: 1px solid #C8B99D;
+    box-shadow: inset 0 0 0 2px #F7F2E8, inset 0 0 0 3px rgba(138, 31, 61, 0.35);
+  }
 }
-.map iframe { width: 100%; min-height: 20rem; border: 0; filter: var(--map-filter); }
+
+/* Signature interactive motion */
+@keyframes tag-sway {
+  0% { transform: rotate(calc(var(--tag-tilt, 0deg) - 2.2deg)); }
+  45% { transform: rotate(calc(var(--tag-tilt, 0deg) + 1.4deg)); }
+  75% { transform: rotate(calc(var(--tag-tilt, 0deg) - 0.5deg)); }
+  100% { transform: rotate(var(--tag-tilt, 0deg)); }
+}
+
+@keyframes tape-slide {
+  from { opacity: 0.4; transform: translateX(-18px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+.swing-tag-item {
+  transform-origin: top center;
+  transform: rotate(var(--tag-tilt, 0deg));
+  animation: tag-sway 1.35s cubic-bezier(0.22, 0.61, 0.36, 1) 1 both;
+  transition: transform 220ms ease;
+}
+
+.swing-tag-item:hover,
+.swing-tag-item:focus-within {
+  transform: rotate(0deg) translateY(-4px);
+}
+
+.hero-tape-reveal {
+  animation: tape-slide 700ms cubic-bezier(0.22, 1, 0.36, 1) 1 both;
+}
+
+.pin-marker {
+  transition: transform 180ms ease;
+}
+
+.pin-marker:hover,
+.pin-marker:focus-visible,
+.pin-marker:focus-within {
+  transform: translateY(-4px);
+}
+
+.pin-marker:hover .pin-label,
+.pin-marker:focus-visible .pin-label,
+.pin-marker:focus-within .pin-label {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+/* Jamstacks support form host */
 .enquiry__host { display: block; }
 .enquiry__status { margin-top: 1rem; color: var(--muted); }
-.enquiry[data-state="present"] > .enquiry__status { display: none; }
+.enquiry[data-state='present'] > .enquiry__status { display: none; }
+
+/* Reduced motion */
 @media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+  *, *::before, *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
 }
+
+/* Print: clean ink on white for price list & hours */
 @media print {
-  nav, .skip-link, .enquiry, button { display: none !important; }
-  html { background: white; color: black; }
-  a { color: inherit; }
+  header,
+  footer,
+  nav,
+  .skip-link,
+  .enquiry,
+  .no-print,
+  button,
+  svg {
+    display: none !important;
+  }
+
+  html,
+  body,
+  .pattern-paper,
+  .tissue-sheet,
+  .workroom-dark,
+  .docket-card {
+    background: #FFFFFF !important;
+    background-image: none !important;
+    color: #000000 !important;
+    box-shadow: none !important;
+    border-color: #999999 !important;
+  }
+
+  * {
+    -webkit-mask: none !important;
+    mask: none !important;
+  }
+
+  .decor,
+  .lace-band,
+  .selvedge,
+  .stitch-frame::after,
+  .ribbon-band::before,
+  .ribbon-band::after,
+  .notched::before,
+  .notched::after {
+    display: none !important;
+  }
+
+  a {
+    color: #000000 !important;
+    text-decoration: none !important;
+  }
 }

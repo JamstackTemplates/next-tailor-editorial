@@ -1,0 +1,22 @@
+{
+  "templateId": "next-tailor-editorial",
+  "viewport": {
+    "width": 1440,
+    "height": 900
+  },
+  "fullPage": false,
+  "captures": [
+    {
+      "mode": "light",
+      "sha256": "eb489cef540f161426eccfb33fcd752c6bbcf2636746e4c5c1986375eac7d5be",
+      "file": "jamstacks/home-light.jpg",
+      "bytes": 137722
+    },
+    {
+      "mode": "dark",
+      "sha256": "73cfa5e208bc6dff0d21928cb77cc0675f26b7905255247087388d27bec03a7b",
+      "file": "jamstacks/home-dark.jpg",
+      "bytes": 130266
+    }
+  ]
+}

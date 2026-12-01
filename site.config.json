@@ -1,7 +1,8 @@
 {
-  "name": "Jamstacks starter",
-  "description": "A neutral Next.js foundation for Jamstacks websites.",
-  "domain": "",
+  "name": "Hem & Hush Atelier",
+  "description": "Wedding and formal wear alterations with guide prices, turnaround times and a fitting plan that works back from your date.",
+  "domain": "next-tailor-editorial.jamstacks.net",
+  "timeZone": "Australia/Melbourne",
   "jamstacks": {
     "siteId": "",
     "cdnUrl": "https://cdn.jamstacks.net"
